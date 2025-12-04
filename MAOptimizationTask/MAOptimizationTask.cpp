@@ -5,9 +5,10 @@ using namespace std;
 
 bool isPrimeBase(int n)
 {
-    if (n < 2) return false;
-    if (n == 2) return true;
-    for (int i = 3; i < n; i++)
+    if (n % 2 == 0 || n % 3 == 0)     //исключил проверку на 2 или меньше 2, потому что проще проверять делимость на четные числа или 3
+        return false;
+    int limit = sqrt(n);
+    for (int i = 5; i <= limit; i += 2) //с помощью sqrt уменьшили кол-во итераций и прибавляю +2, потому что нет смысла проверять делимость на четные числа, если уже есть на это проверка вне цикла
         if (n % i == 0) return false;
     return true;
 }
